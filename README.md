@@ -104,3 +104,11 @@ GET /auth/google/callback
 - [ ] Device management
 - [ ] Account recovery
 - [ ] Notification service integration
+
+## Ecossistema de microsserviços
+
+Este repositório faz parte de uma arquitetura de microsserviços em construção:
+
+- **[auth](https://github.com/Joannegton/auth)** — Auth-Hub: microsserviço de autenticação e autorização (IdP central) em NestJS/DDD.
+- **[db](https://github.com/Joannegton/db)** — PostgreSQL centralizado em Docker, com acesso externo só por SSH tunnel.
+- **auth_ui** — interface web em Next.js do Auth-Hub (repositório privado).
