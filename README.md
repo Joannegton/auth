@@ -105,6 +105,24 @@ GET /auth/google/callback
 - [ ] Account recovery
 - [ ] Notification service integration
 
+## 👑 Primeiro usuário (superusuário OWNER)
+
+Num banco novo não existe usuário nenhum, o registro público (`POST /auth/register`) só cria **CLIENT** e **OWNER** (role mais alta, `id_num = 1`) só é criado por outro OWNER. Para não travar o primeiro acesso ao Auth Admin, defina no ambiente:
+
+```env
+AUTH_SUPERUSER_EMAIL=voce@exemplo.com
+AUTH_SUPERUSER_PASSWORD=UmaSenhaForte1!
+```
+
+No startup (depois das migrations), o `SuperuserBootstrapService` garante esse usuário vinculado ao serviço `auth-service` com a role **OWNER**, de forma idempotente:
+
+- usuário inexistente → criado com hash bcrypt da senha do ambiente;
+- usuário já existente → só garante a role OWNER; a senha **não** é sobrescrita (trocar a variável não reseta a senha);
+- variáveis ausentes → nada é criado (no-op);
+- a senha nunca aparece nos logs e precisa seguir a política (8–128 caracteres, maiúscula, minúscula, número e especial, sem espaços).
+
+Depois de subir com as variáveis, logue no Auth Admin com esse e-mail/senha e o Service ID do `auth-service` (`SELECT id, name FROM services;`). Guarde a senha num cofre de senhas — ela fica em texto puro no arquivo de ambiente do servidor.
+
 ## Ecossistema de microsserviços
 
 Este repositório faz parte de uma arquitetura de microsserviços em construção:
